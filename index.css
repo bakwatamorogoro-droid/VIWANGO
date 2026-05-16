@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* IS STUDY MUM — Academic deep-navy + emerald accent */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 222 65% 18%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 222 70% 35%;
+
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 158 64% 42%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 158 70% 55%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --destructive: 0 78% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 25% 88%;
+    --input: 214 25% 88%;
+    --ring: 222 65% 18%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(222 65% 18%) 0%, hsl(222 70% 28%) 50%, hsl(158 64% 30%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 97%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(158 64% 42%), hsl(158 70% 55%));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(222 65% 18% / 0.18);
+    --shadow-card: 0 2px 12px -2px hsl(222 47% 11% / 0.08);
+    --shadow-glow: 0 0 60px hsl(158 70% 55% / 0.35);
+
+    /* Motion */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .bg-gradient-accent { background: var(--gradient-accent); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* Typewriter loop: types "ISLAMIC STUDIES" then deletes, repeats */
+  .typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid hsl(var(--accent-glow));
+    max-width: 16ch;
+    animation: tw-type 6s steps(15, end) infinite, tw-caret 0.7s step-end infinite;
+  }
+  @keyframes tw-type {
+    0%   { width: 0; }
+    35%  { width: 16ch; }
+    70%  { width: 16ch; }
+    95%  { width: 0; }
+    100% { width: 0; }
+  }
+  @keyframes tw-caret {
+    50% { border-color: transparent; }
+  }
+
+  /* ---------- Page transition (route change) ---------- */
+  .page-transition {
+    animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: top center;
+    will-change: transform, opacity, filter;
+  }
+  @keyframes page-in {
+    0%   { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px); }
+    60%  { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  /* ---------- 3D text effect (used on exam title) ---------- */
+  .text-3d {
+    color: hsl(var(--accent-glow));
+    text-shadow:
+      0 1px 0 hsl(var(--accent) / 0.9),
+      0 2px 0 hsl(var(--accent) / 0.85),
+      0 3px 0 hsl(var(--accent) / 0.75),
+      0 4px 0 hsl(var(--accent) / 0.65),
+      0 5px 0 hsl(var(--accent) / 0.55),
+      0 6px 1px hsl(0 0% 0% / 0.25),
+      0 0 8px hsl(0 0% 0% / 0.15),
+      0 12px 24px hsl(var(--accent) / 0.45);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Modern brand wordmark gradient + sheen ---------- */
+  .brand-wordmark { position: relative; }
+  .brand-word-primary {
+    background: linear-gradient(120deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 60%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-word-accent {
+    background: linear-gradient(120deg, hsl(var(--accent)) 0%, hsl(var(--accent-glow)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 18px hsl(var(--accent-glow) / 0.35);
+  }
+
+  /* ===================== EXTRA UI / 3D / ANIMATIONS ===================== */
+
+  /* Gradients used by exam / results / hero */
+  .bg-gradient-exam { background: linear-gradient(135deg, hsl(210 40% 96%) 0%, hsl(210 35% 94%) 50%, hsl(158 30% 94%) 100%); }
+  .bg-gradient-results { background: linear-gradient(135deg, hsl(210 40% 96%) 0%, hsl(210 35% 94%) 60%, hsl(158 30% 94%) 100%); }
+  .text-gradient-hero {
+    background: linear-gradient(120deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 60%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Glass surfaces */
+  .glass-card {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.96) 0%, hsl(210 40% 98% / 0.92) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(0 0% 100% / 0.6);
+  }
+  .glass-dark {
+    background: hsl(222 47% 11% / 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Gradient border helper */
+  .grad-border { position: relative; }
+  .grad-border::before {
+    content: ""; position: absolute; inset: 0; padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--accent) / 0.6), hsl(var(--primary-glow) / 0.4), transparent 70%);
+    -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* 3D scene perspective + cards */
+  .scene-3d { perspective: 1400px; perspective-origin: 50% 20%; }
+  .card-3d {
+    transform: translateZ(0) rotateX(0deg);
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+  }
+  .card-3d:hover {
+    transform: translateY(-4px) rotateX(2deg) rotateY(-1deg);
+    box-shadow: 0 30px 60px -20px hsl(var(--primary) / 0.35), 0 0 30px hsl(var(--accent) / 0.15);
+  }
+  .float-3d { animation: float-3d 6s ease-in-out infinite; transform-style: preserve-3d; }
+  @keyframes float-3d {
+    0%,100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+    50%     { transform: translateY(-10px) rotateX(2deg) rotateY(-2deg); }
+  }
+  .float-y { animation: float-y 5s ease-in-out infinite; }
+  @keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* Reveal-up scroll-style entrance */
+  .reveal-up { animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .reveal-up-d1 { animation-delay: 0.08s; }
+  .reveal-up-d2 { animation-delay: 0.16s; }
+  .reveal-up-d3 { animation-delay: 0.24s; }
+  .reveal-up-d4 { animation-delay: 0.32s; }
+  @keyframes reveal-up {
+    0%   { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  /* Decorative blobs in hero */
+  .blob {
+    position: absolute; border-radius: 9999px; filter: blur(60px);
+    animation: blob-drift 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes blob-drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%     { transform: translate(30px,-20px) scale(1.08); }
+    66%     { transform: translate(-25px,15px) scale(0.96); }
+  }
+
+  /* Mesh background overlay */
+  .mesh-bg {
+    background-image:
+      radial-gradient(at 20% 20%, hsl(var(--accent) / 0.18) 0, transparent 45%),
+      radial-gradient(at 80% 30%, hsl(var(--primary-glow) / 0.22) 0, transparent 50%),
+      radial-gradient(at 50% 90%, hsl(var(--accent-glow) / 0.18) 0, transparent 55%),
+      var(--gradient-hero);
+  }
+
+  /* Shimmer button */
+  .shimmer { position: relative; overflow: hidden; }
+  .shimmer::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 30%, hsl(0 0% 100% / 0.35) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shimmer-sweep 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes shimmer-sweep { 50%,100% { transform: translateX(100%); } }
+
+  .glow-pulse { animation: glow-pulse 2.4s ease-in-out infinite; }
+  @keyframes glow-pulse {
+    0%,100% { box-shadow: 0 0 0 0 hsl(var(--accent-glow) / 0.5); }
+    50%     { box-shadow: 0 0 0 14px hsl(var(--accent-glow) / 0); }
+  }
+
+  /* Rotating headline words for hero banner */
+  .rotating-words {
+    display: inline-flex; flex-direction: column;
+    height: 1.2em; overflow: hidden;
+    vertical-align: bottom;
+  }
+  .rotating-words > span {
+    display: block; height: 1.2em; line-height: 1.2em;
+    animation: rotate-words 9s ease-in-out infinite;
+  }
+  @keyframes rotate-words {
+    0%, 22%   { transform: translateY(0); }
+    25%, 47%  { transform: translateY(-1.2em); }
+    50%, 72%  { transform: translateY(-2.4em); }
+    75%, 97%  { transform: translateY(-3.6em); }
+    100%      { transform: translateY(-4.8em); }
+  }
+
+  /* Stronger 3D text variant for big numbers */
+  .text-3d-soft {
+    text-shadow:
+      0 1px 0 hsl(var(--primary) / 0.4),
+      0 2px 0 hsl(var(--primary) / 0.3),
+      0 3px 0 hsl(var(--primary) / 0.25),
+      0 6px 18px hsl(var(--primary) / 0.35);
+  }
+
+  /* ---------- Modern route-change loading overlay ---------- */
+  .route-loading-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    pointer-events: none;
+    background: radial-gradient(ellipse at top, hsl(var(--primary) / 0.10), transparent 60%);
+    animation: route-fade 0.52s ease-out forwards;
+  }
+  .route-loading-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      hsl(var(--accent-glow)) 30%,
+      hsl(var(--primary-glow)) 60%,
+      transparent 100%);
+    box-shadow: 0 0 12px hsl(var(--accent-glow) / 0.7);
+    animation: route-bar 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: left center;
+  }
+  .route-loading-orb {
+    position: absolute; top: 50%; left: 50%;
+    width: 64px; height: 64px;
+    transform: translate(-50%, -50%);
+    display: grid; place-items: center;
+  }
+  .route-loading-ring {
+    position: absolute; inset: 0;
+    border-radius: 9999px;
+    border: 2px solid hsl(var(--accent-glow) / 0.7);
+    border-top-color: transparent; border-right-color: transparent;
+    animation: route-spin 0.9s linear infinite;
+  }
+  .route-loading-ring.delay-1 {
+    inset: 8px; border-color: hsl(var(--primary-glow) / 0.6);
+    border-top-color: transparent; border-left-color: transparent;
+    animation-duration: 1.3s; animation-direction: reverse;
+  }
+  .route-loading-ring.delay-2 {
+    inset: 16px; border-color: hsl(var(--accent) / 0.5);
+    border-bottom-color: transparent; border-right-color: transparent;
+    animation-duration: 1.7s;
+  }
+  .route-loading-dot {
+    width: 10px; height: 10px; border-radius: 9999px;
+    background: hsl(var(--accent-glow));
+    box-shadow: 0 0 14px hsl(var(--accent-glow));
+    animation: route-pulse 0.9s ease-in-out infinite;
+  }
+  @keyframes route-spin { to { transform: rotate(360deg); } }
+  @keyframes route-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+  }
+  @keyframes route-bar {
+    0%   { transform: scaleX(0); opacity: 1; }
+    70%  { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+  }
+  @keyframes route-fade {
+    0%   { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ---------- Modern color band below hero ---------- */
+  .hero-color-band {
+    background:
+      linear-gradient(90deg,
+        hsl(var(--primary) / 0.08) 0%,
+        hsl(var(--accent) / 0.10) 50%,
+        hsl(var(--primary-glow) / 0.08) 100%);
+    border-top: 1px solid hsl(var(--accent) / 0.18);
+    border-bottom: 1px solid hsl(var(--primary) / 0.12);
+    position: relative; overflow: hidden;
+  }
+  .hero-color-band::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(120deg,
+      transparent 0%,
+      hsl(var(--accent-glow) / 0.18) 50%,
+      transparent 100%);
+    transform: translateX(-100%);
+    animation: band-sheen 6s ease-in-out infinite;
+  }
+  @keyframes band-sheen {
+    50%, 100% { transform: translateX(100%); }
+  }
+}
